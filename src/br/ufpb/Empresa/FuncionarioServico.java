@@ -79,4 +79,7 @@ public class FuncionarioServico implements InterfaceEmp {
 
         return resultado;
     }
+    public void substituirLista(ArrayList<Funcionarios> novaLista) {
+        funcionarios = new ArrayList<>(novaLista);
+    }
 }
