@@ -1,10 +1,12 @@
 package br.ufpb.Empresa;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class FuncionarioServico implements InterfaceEmp {
 
     private ArrayList<Funcionarios> funcionarios = new ArrayList<>();
+    private ArquivoDados arquivo = new ArquivoDados("funcionarios.txt");
 
     @Override
     public void cadastrarFuncionario(String nome, String matricula, String setor)
@@ -44,14 +46,15 @@ public class FuncionarioServico implements InterfaceEmp {
     public ArrayList<Funcionarios> listarFuncionarios() {
         return new ArrayList<>(funcionarios);
     }
+
     @Override
     public void definirEscala(String matricula, Escala escala)
             throws FuncionarioInexistenteException {
 
         Funcionarios funcionario = pesquisarFuncionario(matricula);
-
         funcionario.setEscala(escala);
     }
+
     @Override
     public ArrayList<Funcionarios> consultarFuncionariosPorDia(String dia) {
 
@@ -68,9 +71,12 @@ public class FuncionarioServico implements InterfaceEmp {
 
         return resultado;
     }
+
     @Override
     public ArrayList<Funcionarios> consultarFuncionariosPorSetor(String setor) {
+
         ArrayList<Funcionarios> resultado = new ArrayList<>();
+
         for (Funcionarios funcionario : funcionarios) {
             if (funcionario.getSetor().equalsIgnoreCase(setor)) {
                 resultado.add(funcionario);
@@ -78,5 +84,13 @@ public class FuncionarioServico implements InterfaceEmp {
         }
 
         return resultado;
+    }
+
+    public void salvarDados() throws IOException {
+        arquivo.salvar(funcionarios);
+    }
+
+    public void carregarDados() throws IOException {
+        funcionarios = arquivo.carregar();
     }
 }
