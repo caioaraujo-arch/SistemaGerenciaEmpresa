@@ -6,20 +6,11 @@ import java.util.Scanner;
 
 public class SistemaEscala {
 
-    private static final String ARQUIVO_DADOS = "funcionarios.txt";
-
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
         FuncionarioServico servico = new FuncionarioServico();
 
-        // Recupera os dados salvos antes de exibir o menu.
-        try {
-            servico.carregarDados(ARQUIVO_DADOS);
-            System.out.println("Dados carregados com sucesso.");
-        } catch (IOException e) {
-            System.out.println("Não foi possível carregar os dados: " + e.getMessage());
-        }
 
         int opcao = 0;
 
@@ -157,14 +148,6 @@ public class SistemaEscala {
 
             } else if (opcao == 8) {
 
-                try {
-                    servico.salvarDados(ARQUIVO_DADOS);
-                    System.out.println("\nDados salvos com sucesso!");
-                    System.out.println("Encerrando o Sistema de Escalas...");
-                } catch (IOException e) {
-                    System.out.println("\nErro ao salvar os dados: " + e.getMessage());
-                    System.out.println("O sistema será encerrado sem confirmar o salvamento.");
-                }
 
             } else {
 
