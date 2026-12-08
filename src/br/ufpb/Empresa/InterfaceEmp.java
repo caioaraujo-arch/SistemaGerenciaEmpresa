@@ -1,8 +1,6 @@
 package br.ufpb.Empresa;
 import java.util.ArrayList;
 
-import java.util.List;
-
 public interface InterfaceEmp {
     void cadastrarFuncionario(String nome, String matricula, String setor)
         throws FuncionarioJaCadastradoException;
@@ -11,7 +9,7 @@ public interface InterfaceEmp {
 
     Funcionarios pesquisarFuncionario(String identificador)
             throws FuncionarioInexistenteException;
-    ArrayList<Funcionarios> listaFuncionarios();
+    ArrayList<Funcionarios> listarFuncionarios();
 
     ArrayList<Funcionarios> consultarFuncionariosPorDia(String dia);
 
