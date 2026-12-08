@@ -42,11 +42,11 @@ public class Funcionarios {
 
         @Override
         public boolean equals(Object obj) {
-            if (obj == null || !(obj instanceof Funcionario)) {
+            if (obj == null || !(obj instanceof Funcionarios)) {
                 return false;
             }
 
-            Funcionario funcionario = (Funcionario) obj;
+            Funcionarios funcionario = (Funcionarios) obj;
 
             return matricula.equals(funcionario.matricula);
         }

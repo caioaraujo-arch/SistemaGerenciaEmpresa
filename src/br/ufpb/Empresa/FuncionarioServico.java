@@ -3,11 +3,11 @@ import java.util.ArrayList;
 public class FuncionarioServico {
 
 
-    private ArrayList<Funcionario> funcionarios = new ArrayList<>();
+    private ArrayList<Funcionarios> funcionarios = new ArrayList<>();
 
     public void cadastrarFuncionario(String nome, String matricula, String setor) {
 
-        Funcionario novo = new Funcionario(nome, matricula, setor);
+        Funcionarios novo = new Funcionarios(nome, matricula, setor);
 
         if (funcionarios.contains(novo)) {
             System.out.println("Matricula ja cadastrada.");
@@ -18,9 +18,9 @@ public class FuncionarioServico {
         System.out.println("Funcionario cadastrado.");
     }
 
-    public Funcionario pesquisarFuncionario(String matricula) {
+    public Funcionarios pesquisarFuncionario(String matricula) {
 
-        for (Funcionario f : funcionarios) {
+        for (Funcionarios f : funcionarios) {
             if (f.getMatricula().equals(matricula)) {
                 return f;
             }
