@@ -6,12 +6,20 @@ public class Funcionarios {
         private String nome;
         private String matricula;
         private String setor;
+        private Escala escala;
 
 
         public Funcionarios(String nome, String matricula, String setor) {
             this.nome = nome;
             this.matricula = matricula;
             this.setor = setor;
+        }
+         public Escala getEscala() {
+        return escala;
+        }
+
+         public void setEscala(Escala escala) {
+        this.escala = escala;
         }
 
 
