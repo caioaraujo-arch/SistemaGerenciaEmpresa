@@ -21,4 +21,5 @@ public interface InterfaceEmp {
             throws FuncionarioInexistenteException;
 
 
+
     }
