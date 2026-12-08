@@ -2,24 +2,26 @@ package br.ufpb.Empresa;
 
 import java.util.ArrayList;
 
-public class FuncionarioServico {
+public class FuncionarioServico implements InterfaceEmp {
 
     private ArrayList<Funcionarios> funcionarios = new ArrayList<>();
 
-    public void cadastrarFuncionario(String nome, String matricula, String setor) {
+    @Override
+    public void cadastrarFuncionario(String nome, String matricula, String setor)
+            throws FuncionarioJaCadastradoException {
 
         Funcionarios novo = new Funcionarios(nome, matricula, setor);
 
         if (funcionarios.contains(novo)) {
-            System.out.println("Matrícula já cadastrada.");
-            return;
+            throw new FuncionarioJaCadastradoException();
         }
 
         funcionarios.add(novo);
-        System.out.println("Funcionário cadastrado.");
     }
 
-    public Funcionarios pesquisarFuncionario(String matricula) {
+    @Override
+    public Funcionarios pesquisarFuncionario(String matricula)
+            throws FuncionarioInexistenteException {
 
         for (Funcionarios funcionario : funcionarios) {
             if (funcionario.getMatricula().equals(matricula)) {
@@ -27,20 +29,19 @@ public class FuncionarioServico {
             }
         }
 
-        return null;
+        throw new FuncionarioInexistenteException();
     }
 
-    public void listarFuncionarios() {
+    @Override
+    public void removerFuncionario(String matricula)
+            throws FuncionarioInexistenteException {
 
-        if (funcionarios.isEmpty()) {
-            System.out.println("Nenhum funcionário cadastrado.");
-            return;
-        }
+        Funcionarios funcionario = pesquisarFuncionario(matricula);
+        funcionarios.remove(funcionario);
+    }
 
-        for (Funcionarios funcionario : funcionarios) {
-            System.out.println("Nome: " + funcionario.getNome());
-            System.out.println("Matrícula: " + funcionario.getMatricula());
-            System.out.println("Setor: " + funcionario.getSetor());
-        }
+    @Override
+    public ArrayList<Funcionarios> listarFuncionarios() {
+        return new ArrayList<>(funcionarios);
     }
 }
