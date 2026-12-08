@@ -14,7 +14,7 @@ public class Funcionarios {
             this.matricula = matricula;
             this.setor = setor;
         }
-         public Escala getEscala() {
+        public Escala getEscala() {
         return escala;
         }
 

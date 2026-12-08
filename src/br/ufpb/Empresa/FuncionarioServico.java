@@ -44,4 +44,11 @@ public class FuncionarioServico implements InterfaceEmp {
     public ArrayList<Funcionarios> listarFuncionarios() {
         return new ArrayList<>(funcionarios);
     }
+    @Override
+    public void setEscala(String matricula, Escala escala) {
+        throw FuncionarioInexistenteException{
+            Funcionarios fucionario = pesquisarFuncionario(matricula);
+            funcionarios.setEscala(escala);
+        }
+    }
 }
