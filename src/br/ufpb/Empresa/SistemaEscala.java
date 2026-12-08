@@ -36,7 +36,7 @@ public class SistemaEscala {
                 opcao = 0;
             }
 
-            // OPÇÃO 1
+
             if (opcao == 1) {
 
                 System.out.println("\n--- CADASTRO DE FUNCIONÁRIO ---");
@@ -63,7 +63,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 2
+
             else if (opcao == 2) {
 
                 System.out.println("\n--- DEFINIR ESCALA ---");
@@ -97,7 +97,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 3
+
             else if (opcao == 3) {
 
                 System.out.println("\n--- PESQUISAR FUNCIONÁRIO ---");
@@ -119,7 +119,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 4
+
             else if (opcao == 4) {
 
                 System.out.println("\n--- LISTA DE FUNCIONÁRIOS ---");
@@ -131,7 +131,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 5
+
             else if (opcao == 5) {
 
                 System.out.println("\n--- CONSULTAR POR DIA ---");
@@ -148,7 +148,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 6
+
             else if (opcao == 6) {
 
                 System.out.println("\n--- CONSULTAR POR SETOR ---");
@@ -165,7 +165,7 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 7
+
             else if (opcao == 7) {
 
                 System.out.println("\n--- REMOVER FUNCIONÁRIO ---");
@@ -186,15 +186,15 @@ public class SistemaEscala {
 
             }
 
-            // OPÇÃO 8
+
             else if (opcao == 8) {
 
                 System.out.println("\nEncerrando o Sistema de Escalas...");
-                System.out.println("O salvamento em arquivo será conectado na próxima etapa.");
+
 
             }
 
-            // OPÇÃO INVÁLIDA
+
             else {
 
                 System.out.println("\nOpção inválida! Digite um número de 1 a 8.");
@@ -204,3 +204,60 @@ public class SistemaEscala {
 
         scanner.close();
     }
+
+    private static ArrayList<String> converterDias(String texto) {
+
+        ArrayList<String> dias = new ArrayList<>();
+
+        if (texto == null || texto.trim().isEmpty()) {
+            return dias;
+        }
+
+
+        String[] partes = texto.split(",");
+
+        for (String parte : partes) {
+            String dia = parte.trim().toLowerCase();
+            if (!dia.isEmpty()) {
+                dias.add(dia);
+            }
+        }
+
+        return dias;
+    }
+
+
+    private static void exibirFuncionarios(ArrayList<Funcionarios> lista) {
+
+        if (lista.isEmpty()) {
+            System.out.println("\nNenhum funcionário encontrado.");
+        } else {
+            for (Funcionarios funcionario : lista) {
+                exibirFuncionario(funcionario);
+            }
+        }
+    }
+    private static void exibirFuncionario(Funcionarios funcionario) {
+
+        System.out.println("\n----------------------------------------");
+        System.out.println("Nome: " + funcionario.getNome());
+        System.out.println("Matrícula: " + funcionario.getMatricula());
+        System.out.println("Setor: " + funcionario.getSetor());
+
+        if (funcionario.getEscala() != null) {
+
+            System.out.println("Dias de trabalho: "
+                    + String.join(", ", funcionario.getEscala().getDiasTrabalho()));
+
+            System.out.println("Dias de folga: "
+                    + String.join(", ", funcionario.getEscala().getDiasFolga()));
+
+        } else {
+
+            System.out.println("Escala: Ainda não definida.");
+        }
+
+        System.out.println("----------------------------------------");
+    }
+}
+
