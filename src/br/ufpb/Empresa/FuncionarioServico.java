@@ -36,7 +36,7 @@ public class FuncionarioServico {
             return;
         }
 
-        for (Funcionario f : funcionarios) {
+        for (Funcionarios f : funcionarios) {
             System.out.println("Nome: " + f.getNome());
             System.out.println("Matricula: " + f.getMatricula());
             System.out.println("Setor: " + f.getSetor());
