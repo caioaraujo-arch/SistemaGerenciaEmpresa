@@ -11,6 +11,12 @@ public class SistemaEscala {
         Scanner scanner = new Scanner(System.in);
         FuncionarioServico servico = new FuncionarioServico();
 
+        try {
+            servico.carregarDados();
+            System.out.println("Dados carregados com sucesso!");
+        } catch (IOException e) {
+            System.out.println("Erro ao carregar os dados.");
+        }
 
         int opcao = 0;
 
@@ -148,6 +154,14 @@ public class SistemaEscala {
 
             } else if (opcao == 8) {
 
+                try {
+                    servico.salvarDados();
+                    System.out.println("Dados salvos com sucesso!");
+                } catch (IOException e) {
+                    System.out.println("Erro ao salvar os dados.");
+                }
+
+                System.out.println("Sistema encerrado.");
 
             } else {
 
