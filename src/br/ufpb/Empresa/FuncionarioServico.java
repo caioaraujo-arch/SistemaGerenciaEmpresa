@@ -52,4 +52,31 @@ public class FuncionarioServico implements InterfaceEmp {
 
         funcionario.setEscala(escala);
     }
+    @Override
+    public ArrayList<Funcionarios> consultarFuncionariosPorDia(String dia) {
+
+        ArrayList<Funcionarios> resultado = new ArrayList<>();
+
+        for (Funcionarios funcionario : funcionarios) {
+
+            if (funcionario.getEscala() != null &&
+                    funcionario.getEscala().getDiasTrabalho().contains(dia)) {
+
+                resultado.add(funcionario);
+            }
+        }
+
+        return resultado;
+    }
+    @Override
+    public ArrayList<Funcionarios> consultarFuncionariosPorSetor(String setor) {
+        ArrayList<Funcionarios> resultado = new ArrayList<>();
+        for (Funcionarios funcionario : funcionarios) {
+            if (funcionario.getSetor().equalsIgnoreCase(setor)) {
+                resultado.add(funcionario);
+            }
+        }
+
+        return resultado;
+    }
 }
