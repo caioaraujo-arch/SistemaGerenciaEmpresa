@@ -1,7 +1,8 @@
 package br.ufpb.Empresa;
-import java.util.ArrayList;
-public class FuncionarioServico {
 
+import java.util.ArrayList;
+
+public class FuncionarioServico {
 
     private ArrayList<Funcionarios> funcionarios = new ArrayList<>();
 
@@ -10,19 +11,19 @@ public class FuncionarioServico {
         Funcionarios novo = new Funcionarios(nome, matricula, setor);
 
         if (funcionarios.contains(novo)) {
-            System.out.println("Matricula ja cadastrada.");
+            System.out.println("Matrícula já cadastrada.");
             return;
         }
 
         funcionarios.add(novo);
-        System.out.println("Funcionario cadastrado.");
+        System.out.println("Funcionário cadastrado.");
     }
 
     public Funcionarios pesquisarFuncionario(String matricula) {
 
-        for (Funcionarios f : funcionarios) {
-            if (f.getMatricula().equals(matricula)) {
-                return f;
+        for (Funcionarios funcionario : funcionarios) {
+            if (funcionario.getMatricula().equals(matricula)) {
+                return funcionario;
             }
         }
 
@@ -32,14 +33,14 @@ public class FuncionarioServico {
     public void listarFuncionarios() {
 
         if (funcionarios.isEmpty()) {
-            System.out.println("Nenhum funcionario cadastrado.");
+            System.out.println("Nenhum funcionário cadastrado.");
             return;
         }
 
-        for (Funcionarios f : funcionarios) {
-            System.out.println("Nome: " + f.getNome());
-            System.out.println("Matricula: " + f.getMatricula());
-            System.out.println("Setor: " + f.getSetor());
+        for (Funcionarios funcionario : funcionarios) {
+            System.out.println("Nome: " + funcionario.getNome());
+            System.out.println("Matrícula: " + funcionario.getMatricula());
+            System.out.println("Setor: " + funcionario.getSetor());
         }
     }
 }
